@@ -1,0 +1,34 @@
+# Dependencies and build output
+node_modules/
+dist/
+**/dist/
+build/
+**/build/
+coverage/
+*.tsbuildinfo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!backend/.env.example
+*.local
+
+# Logs and package manager output
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+# Local temporary and runtime files
+tmp/
+.tmp/
+*.tmp
+*.swp
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini

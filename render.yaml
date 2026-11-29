@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: pulseroute
+    runtime: docker
+    plan: 0.5c-512mb
+    numInstances: 1
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 60
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: KAFKA_ENABLED
+        value: "false"
