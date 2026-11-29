@@ -5,6 +5,7 @@ import { parseTelemetryMessage, TelemetryValidationError } from './telemetry-par
 import type { SpeedUnit } from './telemetry-parser.js'
 import { safeErrorLabel } from './safe-error.js'
 import type { ApiStatus } from './types.js'
+import type { GeofenceService } from './geofence.js'
 
 export class KafkaIngestor {
   private consumer: Consumer | undefined
@@ -14,7 +15,7 @@ export class KafkaIngestor {
   private lastMessageAt: string | null = null
   private started = false
 
-  constructor(private readonly config: KafkaRuntimeConfig | undefined, private readonly store: FleetStore, private readonly speedUnit?: SpeedUnit) {
+  constructor(private readonly config: KafkaRuntimeConfig | undefined, private readonly store: FleetStore, private readonly geofences: GeofenceService, private readonly speedUnit?: SpeedUnit) {
     if (config) this.state = 'connecting'
   }
 
@@ -78,6 +79,7 @@ export class KafkaIngestor {
                 console.warn(`[kafka] ignored out-of-order telemetry; topic=${topic} partition=${partition} offset=${message.offset}`)
                 return
               }
+              this.geofences.processLive(parsed)
               this.messagesProcessed += 1
               this.lastMessageAt = new Date().toISOString()
               console.info(`[kafka] processed telemetry; vehicle=${parsed.vehicleId} partition=${partition} offset=${message.offset}`)

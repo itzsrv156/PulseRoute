@@ -2,6 +2,7 @@ import { loadConfig } from './config.js'
 import { createHttpServer } from './http-server.js'
 import { FleetStore } from './fleet-store.js'
 import { KafkaIngestor } from './kafka-consumer.js'
+import { GeofenceService } from './geofence.js'
 import { safeErrorLabel } from './safe-error.js'
 import { resolve } from 'node:path'
 
@@ -11,7 +12,8 @@ async function main(): Promise<void> {
   for (const error of config.configurationErrors) console.error(`[config] ${error}`)
 
   const store = new FleetStore()
-  const ingestor = new KafkaIngestor(config.kafka, store, config.speedUnit)
+  const geofences = new GeofenceService()
+  const ingestor = new KafkaIngestor(config.kafka, store, geofences, config.speedUnit)
   const api = createHttpServer({
     port: config.port,
     host: config.host,
@@ -21,6 +23,7 @@ async function main(): Promise<void> {
     ...(process.env.NODE_ENV === 'production' ? { webDistDir: resolve(process.cwd(), 'dist') } : {}),
     store,
     ingestor,
+    geofences,
   })
   const address = await api.listen()
   console.info(`[api] listening on ${config.host}:${address.port}`)

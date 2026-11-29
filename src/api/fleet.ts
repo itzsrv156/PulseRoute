@@ -1,4 +1,5 @@
 import type { RiskEvent, RiskSeverity, Vehicle } from '../types/fleet'
+import type { GeofenceEvent, GeofenceTransition, GeofenceZone, GeofenceZoneInput } from '../types/geofence'
 
 export interface BackendStatus {
   status: 'ok'
@@ -43,6 +44,37 @@ async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(path, { headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error(`PulseRoute API request failed (${response.status})`)
   return response.json() as Promise<T>
+}
+
+async function sendJson<T>(path: string, method: 'POST' | 'PUT' | 'DELETE', body?: unknown): Promise<T> {
+  const response = await fetch(path, {
+    method,
+    headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  })
+  if (!response.ok) {
+    const payload = await response.json().catch(() => null) as { error?: string } | null
+    throw new Error(payload?.error ?? `PulseRoute API request failed (${response.status})`)
+  }
+  return response.json() as Promise<T>
+}
+
+export function getGeofences(): Promise<{ zones: GeofenceZone[]; count: number; persisted: false }> {
+  return getJson('/api/geofences')
+}
+
+export function saveGeofence(input: GeofenceZoneInput, id?: string): Promise<{ zone: GeofenceZone; persisted: false }> {
+  return id ? sendJson(`/api/geofences/${encodeURIComponent(id)}`, 'PUT', input) : sendJson('/api/geofences', 'POST', input)
+}
+
+export function deleteGeofence(id: string): Promise<{ deleted: true; id: string; persisted: false }> {
+  return sendJson(`/api/geofences/${encodeURIComponent(id)}`, 'DELETE')
+}
+
+export function getGeofenceEvents(filters: { transition?: GeofenceTransition; zoneId?: string; vehicleId?: string } = {}): Promise<{ events: GeofenceEvent[]; count: number; persisted: false }> {
+  const params = new URLSearchParams()
+  for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value)
+  return getJson(`/api/geofence-events${params.size ? `?${params.toString()}` : ''}`)
 }
 
 export function getBackendStatus(): Promise<BackendStatus> {

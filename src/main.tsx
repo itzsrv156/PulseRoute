@@ -5,6 +5,7 @@ import './styles/foundation.css'
 import './styles/global.css'
 import './styles/dashboard.css'
 import './styles/stream.css'
+import './styles/command-center.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

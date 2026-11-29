@@ -4,6 +4,7 @@ import { ActivityChart } from '../components/ActivityChart'
 import { DemoControl } from '../components/DemoControl'
 import { FleetMap } from '../components/FleetMap'
 import { FleetTable } from '../components/FleetTable'
+import { GeofencingPage } from '../components/GeofencingPage'
 import { Icon } from '../components/Icon'
 import { MetricCard } from '../components/MetricCard'
 import { RiskEventList } from '../components/RiskEventList'
@@ -12,10 +13,10 @@ import { useFleetData } from '../hooks/useFleetData'
 import type { RiskSeverity, Vehicle } from '../types/fleet'
 import { isVehicleStale } from '../utils/freshness'
 
- type Page = 'Overview' | 'Fleet' | 'Risk Events' | 'Analytics' | 'Settings'
+ type Page = 'Overview' | 'Fleet' | 'Geofencing' | 'Risk Events' | 'Analytics' | 'Settings'
  type SeverityFilter = 'all' | RiskSeverity
- const navItems: { label: Page; icon: 'overview' | 'fleet' | 'alerts' | 'analytics' | 'settings' }[] = [
-  { label: 'Overview', icon: 'overview' }, { label: 'Fleet', icon: 'fleet' }, { label: 'Risk Events', icon: 'alerts' }, { label: 'Analytics', icon: 'analytics' }, { label: 'Settings', icon: 'settings' },
+ const navItems: { label: Page; icon: 'overview' | 'fleet' | 'alerts' | 'analytics' | 'settings' | 'map' }[] = [
+  { label: 'Overview', icon: 'overview' }, { label: 'Fleet', icon: 'fleet' }, { label: 'Geofencing', icon: 'map' }, { label: 'Risk Events', icon: 'alerts' }, { label: 'Analytics', icon: 'analytics' }, { label: 'Settings', icon: 'settings' },
  ]
 
  function useCurrentTime() {
@@ -106,6 +107,7 @@ import { isVehicleStale } from '../utils/freshness'
       <FleetTable vehicles={filteredVehicles} selectedId={selectedVehicle?.id ?? null} onSelect={selectVehicle} dataSource={source} />
       <VehicleDetail vehicle={selectedForDetail} dataSource={source} />
     </>
+    if (page === 'Geofencing') return <GeofencingPage dataSource={source} connection={connection} vehicles={source === 'simulation' ? [] : vehicles} selectedVehicle={source === 'simulation' ? undefined : selectedVehicle} onSelectVehicle={selectVehicle} demoZones={fleet.demoGeofenceZones} demoEvents={fleet.demoGeofenceEvents} configuredZones={fleet.geofences} configuredEvents={fleet.geofenceEvents} apiAvailable={fleet.geofenceApiAvailable} refreshGeofences={fleet.refreshGeofences} />
     if (page === 'Risk Events') return <div className="events-page-layout"><RiskEventList events={riskEvents} vehicles={vehicles} dataSource={source} searchQuery={search} onSelectVehicle={openVehicle} /><VehicleDetail vehicle={selectedForDetail} dataSource={source} /></div>
     if (page === 'Analytics') {
       const severityCounts = (['unassessed', 'normal', 'warning', 'critical'] as const).map((severity) => ({ severity, count: vehicles.filter((vehicle) => vehicle.severity === severity).length }))
@@ -137,7 +139,7 @@ import { isVehicleStale } from '../utils/freshness'
     return <>
       {metricsStrip}
       <div className="overview-layout">
-        <div className="overview-map-column"><FleetMap vehicles={filteredVehicles} selectedId={selectedVehicle?.id ?? null} onSelect={selectVehicle} dataSource={source} /><VehicleDetail vehicle={selectedForDetail} dataSource={source} /></div>
+        <div className="overview-map-column"><FleetMap vehicles={filteredVehicles} selectedId={selectedVehicle?.id ?? null} onSelect={selectVehicle} dataSource={source} zones={source === 'simulation' ? [] : fleet.geofences} onSelectZone={() => setPage('Geofencing')} /><VehicleDetail vehicle={selectedForDetail} dataSource={source} /></div>
         <RiskEventList events={riskEvents} vehicles={vehicles} dataSource={source} searchQuery={search} onSelectVehicle={openVehicle} compact />
       </div>
       <ActivityChart activity={activity} source={source} />
@@ -157,7 +159,7 @@ import { isVehicleStale } from '../utils/freshness'
     <main className="main-area">
       <header className="topbar"><div className="breadcrumb"><span>Fleet intelligence</span><Icon name="chevron" /><strong>{page}</strong></div><div className="topbar-right"><div className="workspace-status"><span className={`status-dot ${connection === 'connected' ? 'status-live' : ''}`} /><span>{statusText}</span></div><span className="topbar-divider" /><span className={`source-badge ${sourceClass}`}><i />{sourceLabel}</span><DemoControl active={fleet.source === 'demo'} scenario={fleet.demoScenario} running={fleet.demoRunning} onEnter={() => fleet.setDemoActive(true)} onExit={() => fleet.setDemoActive(false)} onScenario={fleet.setDemoScenario} onRunning={fleet.setDemoRunning} onReset={fleet.resetDemo} /><span className="clock-display">{now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false })}</span></div></header>
       <div className="content-area">
-        <div className="content-heading"><div><div className="eyebrow">VELOCITY LABS <span className="eyebrow-separator">/</span> {now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}</div><h1>{page === 'Overview' ? 'Command center' : page}</h1><p>{page === 'Overview' ? 'A clear view of fleet activity, freshness and operational risk.' : page === 'Fleet' ? 'Find vehicles, review current telemetry and investigate reporting status.' : page === 'Risk Events' ? 'Review explainable conditions and open the affected vehicle.' : page === 'Analytics' ? 'Explore current fleet measurements and bounded session activity.' : 'Review API health, stream state and the verified telemetry contract.'}</p></div><label className="search-box"><Icon name="search" /><input ref={searchRef} aria-label="Search vehicles and events" placeholder="Search fleet and events" value={search} onChange={(event) => setSearch(event.target.value)} /><kbd>⌘ K</kbd></label></div>
+        <div className="content-heading"><div><div className="eyebrow">VELOCITY LABS <span className="eyebrow-separator">/</span> {now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase()}</div><h1>{page === 'Overview' ? 'Command center' : page}</h1><p>{page === 'Overview' ? 'A clear view of fleet activity, freshness and operational risk.' : page === 'Fleet' ? 'Find vehicles, review current telemetry and investigate reporting status.' : page === 'Geofencing' ? 'Configure circular boundaries and inspect verified vehicle transitions.' : page === 'Risk Events' ? 'Review explainable conditions and open the affected vehicle.' : page === 'Analytics' ? 'Explore current fleet measurements and bounded session activity.' : 'Review API health, stream state and the verified telemetry contract.'}</p></div><label className="search-box"><Icon name="search" /><input ref={searchRef} aria-label="Search vehicles and events" placeholder="Search fleet and events" value={search} onChange={(event) => setSearch(event.target.value)} /><kbd>⌘ K</kbd></label></div>
         {!fleet.demoActive && apiHealth === 'unavailable' && <div className="connection-banner"><span className="health-indicator unavailable" /><span><strong>Backend is unavailable.</strong> {source === 'snapshot' ? 'Showing the last known Kafka snapshot, which may be stale.' : 'Showing the labelled local fallback; it is not live Condense data.'}</span><button type="button" onClick={() => setPage('Settings')}>View status</button></div>}
         {fleet.demoActive && <div className="demo-banner"><strong>Demo scenario active</strong><span>Synthetic telemetry and events are isolated from the Kafka snapshot. Use the controls above to change, pause or exit.</span></div>}
         {renderMain()}

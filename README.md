@@ -2,6 +2,8 @@
 
 PulseRoute is a fleet intelligence command center by **Velocity Labs**, built for Configure 2026. It helps fleet operators inspect reported vehicles, understand supported risk signals and prioritize interventions.
 
+The interface uses a deep charcoal and violet command-center theme. Overview, fleet, risk, analytics and settings continue to use the existing frontend and API data contracts.
+
 ## Run locally
 
 Requires Node.js 20.19+ or 22.12+ and npm.
@@ -36,8 +38,15 @@ The observed Telematics Data Simulator payload is `vehicleId`, `timestamp`, `loc
 - `GET /api/events?severity=` — current supported risk conditions; repeated messages update conditions rather than creating duplicates.
 - `GET /api/analytics` — one-minute receive activity buckets for the latest 30 minutes.
 - `GET /api/history?vehicleId=` — bounded latest telemetry samples for a selected vehicle.
+- `GET /api/geofences` — configured circular zones for the current backend session.
+- `POST /api/geofences`, `PUT /api/geofences/:id`, `DELETE /api/geofences/:id` — validate and manage circular zones.
+- `GET /api/geofence-events?transition=&zoneId=&vehicleId=` — bounded transition events for the current backend session.
 
-Vehicle history and activity are held in memory only. History is capped at 20,000 accepted samples overall and 120 samples per vehicle response. A backend restart clears both.
+Vehicle history, activity, geofence zones and geofence events are held in memory only. Telemetry history is capped at 20,000 accepted samples overall and 120 samples per vehicle response; geofence events are capped at 1,000. A backend restart clears them.
+
+Geofences are circular WGS84 latitude/longitude zones with a 50 m–100 km radius. Detection uses Haversine distance and evaluates each accepted Kafka record once. A vehicle's first coordinate establishes its inside/outside baseline without creating an entry or exit event; subsequent state changes create events. Invalid coordinates are ignored. Cached Kafka snapshots and fallback coordinates are never sent to the live detector. Demo geofence scenarios use a separate synthetic event feed and are labelled as simulated.
+
+The map is a coordinate plot rather than a street map. Its synthetic demo positions and boundaries are not suitable for navigation.
 
 ## Kafka configuration
 
@@ -61,6 +70,6 @@ The root `Dockerfile` builds the frontend and backend into one web service. The 
 4. In the service's Environment page, add the verified `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA_USERNAME`, and `KAFKA_PASSWORD` as server-side variables. Keep `KAFKA_PASSWORD` secret. Set `KAFKA_ENABLED=true`; keep `KAFKA_TOPIC=velocity-labs_pulseroute_telemetry`, `KAFKA_SECURITY_PROTOCOL=SASL_PLAINTEXT`, `KAFKA_SASL_MECHANISM=SCRAM-SHA-512`, and an authorized consumer group ID beginning `velocity-labs_`. Do not set `TELEMETRY_SPEED_UNIT` until verified.
 5. Redeploy, then open **Settings** and confirm API health, consumer group join and accepted-message count before calling the view live. Share the URL only after checking it in a separate browser session.
 
-The deployed read API is public and does not add user authentication. Keep Kafka disabled for public review unless the fleet IDs, coordinates and telemetry are approved for anyone with the URL to view. Do not put Kafka credentials in frontend variables; they belong only in the hosting service's server environment.
+The deployed API currently has no user authentication. The geofence write endpoints can create, edit and delete session zones, so do not expose them on a public service with sensitive operational use until write authorization is added. Keep Kafka disabled for public review unless the fleet IDs, coordinates and telemetry are approved for anyone with the URL to view. Do not put Kafka credentials in frontend variables; they belong only in the hosting service's server environment.
 
 No hosting account, repository remote, deployment credentials or public URL is configured in this workspace, so no online deployment has been performed.

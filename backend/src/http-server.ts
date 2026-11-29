@@ -4,6 +4,24 @@ import { readFile, stat } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 import type { FleetStore } from './fleet-store.js'
 import type { KafkaIngestor } from './kafka-consumer.js'
+import { GeofenceService, validateGeofenceInput, type GeofenceTransition } from './geofence.js'
+
+class RequestBodyError extends Error {
+  constructor(readonly statusCode: number, message: string) { super(message) }
+}
+
+async function readJsonBody(request: IncomingMessage): Promise<unknown> {
+  const chunks: Buffer[] = []
+  let size = 0
+  for await (const chunk of request) {
+    const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+    size += buffer.length
+    if (size > 16_384) throw new RequestBodyError(413, 'Request body is too large')
+    chunks.push(buffer)
+  }
+  try { return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown }
+  catch { throw new RequestBodyError(400, 'Request body must be valid JSON') }
+}
 
 function sendJson(response: ServerResponse, statusCode: number, body: unknown): void {
   response.writeHead(statusCode, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' })
@@ -63,13 +81,14 @@ export function createHttpServer(options: {
   webDistDir?: string
   store: FleetStore
   ingestor: KafkaIngestor
+  geofences: GeofenceService
 }) {
   const server = createServer((request, response) => {
     const origin = getOrigin(request)
     if (origin === options.corsOrigin) {
       response.setHeader('access-control-allow-origin', options.corsOrigin)
       response.setHeader('vary', 'Origin')
-      response.setHeader('access-control-allow-methods', 'GET, OPTIONS')
+      response.setHeader('access-control-allow-methods', 'GET, POST, PUT, DELETE, OPTIONS')
       response.setHeader('access-control-allow-headers', 'Content-Type')
     }
     if (request.method === 'OPTIONS') {
@@ -77,12 +96,54 @@ export function createHttpServer(options: {
       response.end()
       return
     }
-    if (request.method !== 'GET') {
+    if (!['GET', 'POST', 'PUT', 'DELETE'].includes(request.method ?? '')) {
       sendJson(response, 405, { error: 'Method not allowed' })
       return
     }
 
     const url = new URL(request.url ?? '/', 'http://127.0.0.1')
+    if (url.pathname === '/api/geofences' && request.method === 'GET') {
+      const zones = options.geofences.getZones()
+      sendJson(response, 200, { zones, count: zones.length, persisted: false })
+      return
+    }
+    if (url.pathname === '/api/geofences' && request.method === 'POST') {
+      void readJsonBody(request).then((body) => {
+        const input = validateGeofenceInput(body)
+        if (!input) { sendJson(response, 400, { error: 'Invalid geofence; check name, type, coordinates, radius and description' }); return }
+        sendJson(response, 201, { zone: options.geofences.create(input), persisted: false })
+      }).catch((error: unknown) => sendJson(response, error instanceof RequestBodyError ? error.statusCode : 400, { error: error instanceof RequestBodyError ? error.message : 'Unable to read request body' }))
+      return
+    }
+    if (url.pathname.startsWith('/api/geofences/') && ['PUT', 'DELETE'].includes(request.method ?? '')) {
+      let id: string
+      try { id = decodeURIComponent(url.pathname.slice('/api/geofences/'.length)) } catch { sendJson(response, 400, { error: 'Invalid zone ID' }); return }
+      if (!id || id.includes('/')) { sendJson(response, 400, { error: 'Invalid zone ID' }); return }
+      if (request.method === 'DELETE') {
+        if (!options.geofences.delete(id)) { sendJson(response, 404, { error: 'Geofence not found' }); return }
+        sendJson(response, 200, { deleted: true, id, persisted: false })
+        return
+      }
+      void readJsonBody(request).then((body) => {
+        const input = validateGeofenceInput(body)
+        if (!input) { sendJson(response, 400, { error: 'Invalid geofence; check name, type, coordinates, radius and description' }); return }
+        const zone = options.geofences.update(id, input)
+        if (!zone) { sendJson(response, 404, { error: 'Geofence not found' }); return }
+        sendJson(response, 200, { zone, persisted: false })
+      }).catch((error: unknown) => sendJson(response, error instanceof RequestBodyError ? error.statusCode : 400, { error: error instanceof RequestBodyError ? error.message : 'Unable to read request body' }))
+      return
+    }
+    if (url.pathname === '/api/geofence-events' && request.method === 'GET') {
+      const transitionValue = url.searchParams.get('transition')
+      const transition = transitionValue === 'entry' || transitionValue === 'exit' ? transitionValue as GeofenceTransition : undefined
+      const zoneId = url.searchParams.get('zoneId')
+      const vehicleId = url.searchParams.get('vehicleId')
+      const filters = { ...(transition ? { transition } : {}), ...(zoneId ? { zoneId } : {}), ...(vehicleId ? { vehicleId } : {}) }
+      const events = options.geofences.getEvents(filters)
+      sendJson(response, 200, { events, count: events.length, persisted: false })
+      return
+    }
+    if (request.method !== 'GET') { sendJson(response, 405, { error: 'Method not allowed' }); return }
     if (url.pathname === '/health') {
       sendJson(response, 200, { status: 'ok', uptimeSeconds: Math.floor(process.uptime()) })
       return
