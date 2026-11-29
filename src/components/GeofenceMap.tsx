@@ -28,12 +28,13 @@ export function GeofenceMap({ zones, vehicles, selectedVehicleId, selectedZoneId
       ...zones.map((zone) => ({ lat: zone.center.lat, lon: zone.center.lon })),
     ]
     if (!all.length) return { west: 77.5, east: 77.79, south: 12.81, north: 13.075 }
-    const margin = Math.max(...zones.map((zone) => zone.radiusMeters / metersPerLatitudeDegree), 0.005)
+    const latitudeMargin = Math.max(...zones.map((zone) => zone.radiusMeters / metersPerLatitudeDegree), 0.005)
+    const longitudeMargin = Math.max(...zones.map((zone) => zone.radiusMeters / (metersPerLatitudeDegree * Math.max(Math.cos(zone.center.lat * Math.PI / 180), 0.1))), 0.005)
     return {
-      west: Math.min(...all.map((point) => point.lon)) - margin,
-      east: Math.max(...all.map((point) => point.lon)) + margin,
-      south: Math.min(...all.map((point) => point.lat)) - margin,
-      north: Math.max(...all.map((point) => point.lat)) + margin,
+      west: Math.min(...all.map((point) => point.lon)) - longitudeMargin,
+      east: Math.max(...all.map((point) => point.lon)) + longitudeMargin,
+      south: Math.min(...all.map((point) => point.lat)) - latitudeMargin,
+      north: Math.max(...all.map((point) => point.lat)) + latitudeMargin,
     }
   }, [vehicles, zones])
   const lonSpan = Math.max(points.east - points.west, 0.003)

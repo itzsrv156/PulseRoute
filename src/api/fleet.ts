@@ -59,7 +59,7 @@ async function sendJson<T>(path: string, method: 'POST' | 'PUT' | 'DELETE', body
   return response.json() as Promise<T>
 }
 
-export function getGeofences(): Promise<{ zones: GeofenceZone[]; count: number; persisted: false }> {
+export function getGeofences(): Promise<{ zones: GeofenceZone[]; count: number; persisted: false; mutationEnabled: boolean }> {
   return getJson('/api/geofences')
 }
 

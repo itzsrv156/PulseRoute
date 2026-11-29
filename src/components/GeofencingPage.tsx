@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { deleteGeofence, saveGeofence } from '../api/fleet'
 import type { FleetDataSource } from '../hooks/useFleetData'
 import type { Vehicle } from '../types/fleet'
@@ -17,6 +17,8 @@ interface GeofencingPageProps {
   configuredZones: GeofenceZone[]
   configuredEvents: GeofenceEvent[]
   apiAvailable: boolean | null
+  mutationEnabled: boolean
+  initialSelectedZoneId: string | null
   refreshGeofences: () => Promise<boolean>
 }
 
@@ -26,7 +28,7 @@ const emptyInput = (vehicle?: Vehicle): GeofenceZoneInput => ({
   radiusMeters: 500, enabled: true, description: '',
 })
 
-export function GeofencingPage({ dataSource, connection, vehicles, selectedVehicle, onSelectVehicle, demoZones, demoEvents, configuredZones, configuredEvents, apiAvailable, refreshGeofences }: GeofencingPageProps) {
+export function GeofencingPage({ dataSource, connection, vehicles, selectedVehicle, onSelectVehicle, demoZones, demoEvents, configuredZones, configuredEvents, apiAvailable, mutationEnabled, initialSelectedZoneId, refreshGeofences }: GeofencingPageProps) {
   const [form, setForm] = useState<GeofenceZoneInput>(() => emptyInput(dataSource === 'kafka' || dataSource === 'snapshot' ? selectedVehicle : undefined))
   const [editingId, setEditingId] = useState<string | undefined>()
   const [saving, setSaving] = useState(false)
@@ -37,17 +39,27 @@ export function GeofencingPage({ dataSource, connection, vehicles, selectedVehic
   const [zoneFilter, setZoneFilter] = useState('all')
   const [vehicleFilter, setVehicleFilter] = useState('')
   const [sourceFilter, setSourceFilter] = useState<'all' | 'live' | 'demo'>('all')
+  const initialFocusHandled = useRef(false)
 
   const inDemo = dataSource === 'demo'
   const zones = inDemo ? demoZones : configuredZones
   const events = inDemo ? demoEvents : configuredEvents
   const apiError = !inDemo && apiAvailable === false ? 'The geofence API is unavailable. Start the backend to manage and load zones.' : ''
   const loading = !inDemo && apiAvailable === null
+  const canManageZones = !inDemo && apiAvailable === true && mutationEnabled
   const liveMonitoring = dataSource === 'kafka' && connection === 'connected'
 
   useEffect(() => {
     if (selectedZoneId && !zones.some((zone) => zone.id === selectedZoneId)) setSelectedZoneId(null)
   }, [selectedZoneId, zones])
+
+  useEffect(() => {
+    if (!initialFocusHandled.current && initialSelectedZoneId && zones.some((zone) => zone.id === initialSelectedZoneId)) {
+      initialFocusHandled.current = true
+      setSelectedZoneId(initialSelectedZoneId)
+      setFocusSequence((value) => value + 1)
+    }
+  }, [initialSelectedZoneId, zones])
 
   const shownEvents = useMemo(() => events.filter((event) =>
     (transitionFilter === 'all' || event.transition === transitionFilter)
@@ -110,19 +122,20 @@ export function GeofencingPage({ dataSource, connection, vehicles, selectedVehic
       <aside className="geo-side-column">
         <VehicleDetail vehicle={selectedVehicle} dataSource={dataSource} />
         <section className="panel geo-zones-panel">
-          <div className="geo-section-heading"><div><div className="eyebrow">ZONE CONTROL</div><h2>Configured zones <span className="count-pill">{zones.length}</span></h2></div><button type="button" className="button-primary" onClick={() => { beginCreate(); document.getElementById('geofence-name')?.focus() }} disabled={inDemo || apiAvailable !== true}>Add zone <span aria-hidden="true">＋</span></button></div>
+          <div className="geo-section-heading"><div><div className="eyebrow">ZONE CONTROL</div><h2>Configured zones <span className="count-pill">{zones.length}</span></h2></div><button type="button" className="button-primary" onClick={() => { beginCreate(); document.getElementById('geofence-name')?.focus() }} disabled={!canManageZones}>Add zone <span aria-hidden="true">＋</span></button></div>
           <p className="geo-storage-note">{inDemo ? 'Synthetic scenario zones · read-only' : 'Stored in backend memory · cleared on restart'}</p>
           {apiError && <div className="inline-error" role="status">{apiError}</div>}
+          {!inDemo && apiAvailable && !mutationEnabled && <div className="geo-readonly-note" role="status">Zone management is disabled by this deployment configuration. Zones remain visible; Demo Mode remains available for exploration.</div>}
           {loading && <div className="geo-empty">Loading configured zones…</div>}
           {!loading && !apiError && zones.length === 0 && <div className="geo-empty"><strong>No zones yet</strong><span>Create a circular zone to evaluate accepted vehicle coordinates.</span></div>}
           <div className="geo-zone-list">{zones.map((zone) => <article key={zone.id} className={`geo-zone-row ${selectedZoneId === zone.id ? 'geo-zone-row-selected' : ''}`}>
             <button type="button" className="geo-zone-summary" onClick={() => { setSelectedZoneId(zone.id); setFocusSequence((value) => value + 1); setEditingId(undefined) }}><span className={`zone-type-mark ${zone.type}`} /><span><strong>{zone.name}</strong><small>{typeLabels[zone.type]} · {zone.radiusMeters.toLocaleString()} m · {zone.center.lat.toFixed(4)}, {zone.center.lon.toFixed(4)}</small><small className="geo-zone-description">{zone.description || 'No description'} · Updated {new Date(zone.updatedAt).toLocaleDateString()}</small></span><i className={`zone-state-dot ${zone.enabled ? 'enabled' : ''}`} title={zone.enabled ? 'Enabled' : 'Disabled'} /></button>
-            {!inDemo && <div className="geo-zone-actions"><button type="button" disabled={apiAvailable !== true} onClick={() => void toggleZone(zone)}>{zone.enabled ? 'Disable' : 'Enable'}</button><button type="button" disabled={apiAvailable !== true} onClick={() => beginEdit(zone)}>Edit</button><button type="button" className="danger-action" disabled={apiAvailable !== true} onClick={() => void removeZone(zone)}>Delete</button></div>}
+            {canManageZones && <div className="geo-zone-actions"><button type="button" onClick={() => void toggleZone(zone)}>{zone.enabled ? 'Disable' : 'Enable'}</button><button type="button" onClick={() => beginEdit(zone)}>Edit</button><button type="button" className="danger-action" onClick={() => void removeZone(zone)}>Delete</button></div>}
           </article>)}</div>
         </section>
       </aside>
     </div>
-    {!inDemo && <section className="panel geo-editor-panel">
+    {canManageZones && <section className="panel geo-editor-panel">
       <div className="geo-section-heading"><div><div className="eyebrow">ZONE CONFIGURATION</div><h2>{editingId ? 'Edit circular geofence' : 'Create a circular geofence'}</h2></div>{editingId && <button type="button" className="button-quiet" onClick={beginCreate}>Cancel edit</button>}</div>
       <form className="geo-form" onSubmit={(event) => void handleSubmit(event)}>
         <label className="geo-field geo-field-name"><span>Zone name</span><input id="geofence-name" required minLength={2} maxLength={80} value={form.name} onChange={(event) => updateForm('name', event.target.value)} placeholder="e.g. Central restricted perimeter" /></label>

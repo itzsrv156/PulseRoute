@@ -4,6 +4,10 @@ PulseRoute is a fleet intelligence command center by **Velocity Labs**, built fo
 
 The interface uses a deep charcoal and violet command-center theme. Overview, fleet, risk, analytics and settings continue to use the existing frontend and API data contracts.
 
+The interface offers **Midnight** and **Daylight** themes. The theme switch is available in the top bar and the selection is saved in browser storage. Headings use Space Grotesk and body text uses DM Sans when the Google Fonts stylesheet is reachable; local system fallbacks keep the interface usable offline. Motion is limited to section entry and state feedback and respects reduced-motion preferences.
+
+Overview prioritizes source status, current fleet assessments, the coordinate plot, current risk events, bounded telemetry activity and geofence transitions. Fleet, Geofencing, Risk Events, Analytics and Settings are available through hash routes, so refresh and browser history retain the selected page. The map is a coordinate plot, not a road/navigation map.
+
 ## Run locally
 
 Requires Node.js 20.19+ or 22.12+ and npm.
@@ -70,6 +74,6 @@ The root `Dockerfile` builds the frontend and backend into one web service. The 
 4. In the service's Environment page, add the verified `KAFKA_BOOTSTRAP_SERVERS`, `KAFKA_USERNAME`, and `KAFKA_PASSWORD` as server-side variables. Keep `KAFKA_PASSWORD` secret. Set `KAFKA_ENABLED=true`; keep `KAFKA_TOPIC=velocity-labs_pulseroute_telemetry`, `KAFKA_SECURITY_PROTOCOL=SASL_PLAINTEXT`, `KAFKA_SASL_MECHANISM=SCRAM-SHA-512`, and an authorized consumer group ID beginning `velocity-labs_`. Do not set `TELEMETRY_SPEED_UNIT` until verified.
 5. Redeploy, then open **Settings** and confirm API health, consumer group join and accepted-message count before calling the view live. Share the URL only after checking it in a separate browser session.
 
-The deployed API currently has no user authentication. The geofence write endpoints can create, edit and delete session zones, so do not expose them on a public service with sensitive operational use until write authorization is added. Keep Kafka disabled for public review unless the fleet IDs, coordinates and telemetry are approved for anyone with the URL to view. Do not put Kafka credentials in frontend variables; they belong only in the hosting service's server environment.
+The deployed API currently has no user authentication. `render.yaml` therefore disables zone writes with `GEOFENCE_WRITE_ENABLED=false`; the UI remains read-only there, and synthetic Demo Mode is still available. Local development can set `GEOFENCE_WRITE_ENABLED=true` in `backend/.env`. Enable writes on a public service only after adding suitable write authorization. Keep Kafka disabled for public review unless fleet IDs, coordinates and telemetry are approved for anyone with the URL to view. Do not put Kafka credentials in frontend variables; they belong only in the hosting service's server environment.
 
 No hosting account, repository remote, deployment credentials or public URL is configured in this workspace, so no online deployment has been performed.

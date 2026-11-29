@@ -77,6 +77,7 @@ export function createHttpServer(options: {
   corsOrigin: string
   configured: boolean
   configurationError: boolean
+  geofenceWriteEnabled: boolean
   host?: string
   webDistDir?: string
   store: FleetStore
@@ -104,10 +105,11 @@ export function createHttpServer(options: {
     const url = new URL(request.url ?? '/', 'http://127.0.0.1')
     if (url.pathname === '/api/geofences' && request.method === 'GET') {
       const zones = options.geofences.getZones()
-      sendJson(response, 200, { zones, count: zones.length, persisted: false })
+      sendJson(response, 200, { zones, count: zones.length, persisted: false, mutationEnabled: options.geofenceWriteEnabled })
       return
     }
     if (url.pathname === '/api/geofences' && request.method === 'POST') {
+      if (!options.geofenceWriteEnabled) { sendJson(response, 403, { error: 'Geofence changes are disabled on this deployment' }); return }
       void readJsonBody(request).then((body) => {
         const input = validateGeofenceInput(body)
         if (!input) { sendJson(response, 400, { error: 'Invalid geofence; check name, type, coordinates, radius and description' }); return }
@@ -116,6 +118,7 @@ export function createHttpServer(options: {
       return
     }
     if (url.pathname.startsWith('/api/geofences/') && ['PUT', 'DELETE'].includes(request.method ?? '')) {
+      if (!options.geofenceWriteEnabled) { sendJson(response, 403, { error: 'Geofence changes are disabled on this deployment' }); return }
       let id: string
       try { id = decodeURIComponent(url.pathname.slice('/api/geofences/'.length)) } catch { sendJson(response, 400, { error: 'Invalid zone ID' }); return }
       if (!id || id.includes('/')) { sendJson(response, 400, { error: 'Invalid zone ID' }); return }

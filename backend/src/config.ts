@@ -20,6 +20,7 @@ export interface BackendConfig {
   host: string
   corsOrigin: string
   kafkaEnabled: boolean
+  geofenceWriteEnabled: boolean
   speedUnit?: SpeedUnit
   kafka?: KafkaRuntimeConfig
   configurationErrors: string[]
@@ -39,12 +40,13 @@ function parseBoolean(name: string, raw: string | undefined, required: boolean, 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): BackendConfig {
   const errors: string[] = []
   const kafkaEnabled = parseBoolean('KAFKA_ENABLED', env.KAFKA_ENABLED, false, errors) ?? false
+  const geofenceWriteEnabled = env.GEOFENCE_WRITE_ENABLED === 'true'
   const port = Number(env.PORT ?? '8788')
   const host = env.HOST?.trim() || '127.0.0.1'
   if (!Number.isInteger(port) || port < 1 || port > 65535) errors.push('PORT must be an integer from 1 to 65535')
 
   if (!kafkaEnabled) {
-    return { port: Number.isInteger(port) && port > 0 && port <= 65535 ? port : 8788, host, corsOrigin: env.CORS_ORIGIN ?? 'http://localhost:5173', kafkaEnabled, configurationErrors: errors }
+    return { port: Number.isInteger(port) && port > 0 && port <= 65535 ? port : 8788, host, corsOrigin: env.CORS_ORIGIN ?? 'http://localhost:5173', kafkaEnabled, geofenceWriteEnabled, configurationErrors: errors }
   }
 
   const brokers = (env.KAFKA_BOOTSTRAP_SERVERS ?? '').split(',').map((broker) => broker.trim()).filter(Boolean)
@@ -80,7 +82,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): BackendConfig 
   }
 
   if (errors.length > 0) {
-    return { port: Number.isInteger(port) && port > 0 && port <= 65535 ? port : 8788, host, corsOrigin: env.CORS_ORIGIN ?? 'http://localhost:5173', kafkaEnabled, configurationErrors: errors }
+    return { port: Number.isInteger(port) && port > 0 && port <= 65535 ? port : 8788, host, corsOrigin: env.CORS_ORIGIN ?? 'http://localhost:5173', kafkaEnabled, geofenceWriteEnabled, configurationErrors: errors }
   }
 
   return {
@@ -88,6 +90,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): BackendConfig 
     host,
     corsOrigin: env.CORS_ORIGIN ?? 'http://localhost:5173',
     kafkaEnabled,
+    geofenceWriteEnabled,
     ...(speedUnit ? { speedUnit } : {}),
     kafka: { brokers, topic, groupId, ssl: false, ...(sasl ? { sasl } : {}) },
     configurationErrors: [],

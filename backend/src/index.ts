@@ -20,6 +20,7 @@ async function main(): Promise<void> {
     corsOrigin: config.corsOrigin,
     configured: Boolean(config.kafka),
     configurationError,
+    geofenceWriteEnabled: config.geofenceWriteEnabled,
     ...(process.env.NODE_ENV === 'production' ? { webDistDir: resolve(process.cwd(), 'dist') } : {}),
     store,
     ingestor,

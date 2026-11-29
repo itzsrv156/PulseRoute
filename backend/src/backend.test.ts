@@ -6,6 +6,7 @@ import { FleetStore } from './fleet-store.js'
 import { GeofenceService, haversineMeters, isInsideGeofence } from './geofence.js'
 import { KafkaIngestor } from './kafka-consumer.js'
 import { createHttpServer } from './http-server.js'
+import { loadConfig } from './config.js'
 
 const telemetry = (timestamp: string, speedKph: number | null = null) => ({
   vehicleId: 'unit-test-vehicle', timestamp, latitude: 12.97, longitude: 77.59,
@@ -110,7 +111,7 @@ test('geofence HTTP API supports validated in-memory CRUD and event retrieval', 
   const geofences = new GeofenceService()
   const api = createHttpServer({
     port: 0, host: '127.0.0.1', corsOrigin: 'http://localhost:5173', configured: false,
-    configurationError: false, store: new FleetStore(), ingestor: new KafkaIngestor(undefined, new FleetStore(), geofences), geofences,
+    configurationError: false, geofenceWriteEnabled: true, store: new FleetStore(), ingestor: new KafkaIngestor(undefined, new FleetStore(), geofences), geofences,
   })
   const address = await api.listen()
   const base = `http://127.0.0.1:${address.port}`
@@ -133,4 +134,26 @@ test('geofence HTTP API supports validated in-memory CRUD and event retrieval', 
     assert.equal((await fetch(`${base}/api/geofence-events`)).status, 200)
     assert.equal((await fetch(`${base}/api/geofences`)).status, 200)
   } finally { await api.close() }
+})
+
+test('geofence mutations fail closed when the deployment disables writes', async () => {
+  const geofences = new GeofenceService()
+  const store = new FleetStore()
+  const api = createHttpServer({
+    port: 0, host: '127.0.0.1', corsOrigin: 'http://localhost:5173', configured: false,
+    configurationError: false, geofenceWriteEnabled: false, store, ingestor: new KafkaIngestor(undefined, store, geofences), geofences,
+  })
+  const address = await api.listen()
+  const base = `http://127.0.0.1:${address.port}`
+  try {
+    const listing = await fetch(`${base}/api/geofences`).then((response) => response.json()) as { mutationEnabled: boolean }
+    assert.equal(listing.mutationEnabled, false)
+    const response = await fetch(`${base}/api/geofences`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(zoneInput) })
+    assert.equal(response.status, 403)
+  } finally { await api.close() }
+})
+
+test('geofence mutations default to disabled unless explicitly enabled', () => {
+  assert.equal(loadConfig({ KAFKA_ENABLED: 'false' }).geofenceWriteEnabled, false)
+  assert.equal(loadConfig({ KAFKA_ENABLED: 'false', GEOFENCE_WRITE_ENABLED: 'true' }).geofenceWriteEnabled, true)
 })

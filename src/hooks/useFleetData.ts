@@ -25,16 +25,19 @@ export function useFleetData() {
   const [liveGeofences, setLiveGeofences] = useState<GeofenceZone[]>([])
   const [liveGeofenceEvents, setLiveGeofenceEvents] = useState<GeofenceEvent[]>([])
   const [geofenceApiAvailable, setGeofenceApiAvailable] = useState<boolean | null>(null)
+  const [geofenceMutationEnabled, setGeofenceMutationEnabled] = useState(false)
 
   const refreshGeofences = async () => {
     try {
       const [zoneSnapshot, eventSnapshot] = await Promise.all([getGeofences(), getGeofenceEvents()])
       setLiveGeofences(zoneSnapshot.zones)
       setLiveGeofenceEvents(eventSnapshot.events)
+      setGeofenceMutationEnabled(zoneSnapshot.mutationEnabled)
       setGeofenceApiAvailable(true)
       return true
     } catch {
       setGeofenceApiAvailable(false)
+      setGeofenceMutationEnabled(false)
       return false
     }
   }
@@ -120,6 +123,7 @@ export function useFleetData() {
     geofences: demoActive ? demoSnapshot.geofenceZones : liveGeofences,
     geofenceEvents: demoActive ? demoSnapshot.geofenceEvents : liveGeofenceEvents,
     geofenceApiAvailable,
+    geofenceMutationEnabled,
     refreshGeofences,
     setDemoActive,
     setDemoScenario: (scenario: DemoScenarioId) => { setDemoScenario(scenario); setDemoFrame(0) },

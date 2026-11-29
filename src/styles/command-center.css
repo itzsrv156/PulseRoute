@@ -1,6 +1,8 @@
 :root {
   color-scheme: dark;
-  font-family: Inter, "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-body);
+  --font-display: "Space Grotesk", "Segoe UI Variable Display", "Trebuchet MS", sans-serif;
+  --font-body: "DM Sans", "Segoe UI Variable Text", "Segoe UI", sans-serif;
   --ink: #f2effa;
   --muted: #aaa4bc;
   --subtle: #817b91;
@@ -63,6 +65,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .content-area { max-width: 1720px; margin: 0 auto; padding-top: 30px; }
 .content-heading { margin-bottom: 24px; }
 .content-heading h1 { color: #f4f0fa; font-size: clamp(27px, 3vw, 38px); letter-spacing: -.045em; font-weight: 650; }
+.content-heading h1, .panel h2, .analytics-panel h2, .settings-card h2, .brand-name { font-family: var(--font-display); }
 .content-heading p { max-width: 650px; color: #a49db2; font-size: 13px; line-height: 1.65; }
 .eyebrow { color: #a78dcf; font-size: 10px; font-weight: 650; }
 .search-box { background: #15131d; border-color: #332d41; box-shadow: 0 0 0 3px rgba(155, 92, 255, .025); }
@@ -234,7 +237,7 @@ tbody tr:focus-visible { outline-color: #b58bfa; }
 .geo-zones-panel, .geo-editor-panel, .geo-events-panel { padding: 17px; }
 .geo-section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .geo-section-heading h2 { margin: 5px 0 0; font-size: 16px; }
-.button-primary { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 36px; padding: 8px 13px; border: 1px solid #9a68e1; border-radius: 8px; color: #fff; background: linear-gradient(135deg, #a978ff, #7540bd); box-shadow: 0 6px 20px #824fc833; cursor: pointer; font: 600 11px Inter, sans-serif; transition: transform .16s ease, box-shadow .16s ease, filter .16s ease; }
+.button-primary { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 36px; padding: 8px 13px; border: 1px solid #9a68e1; border-radius: 8px; color: #fff; background: linear-gradient(135deg, #a978ff, #7540bd); box-shadow: 0 6px 20px #824fc833; cursor: pointer; font: 600 11px var(--font-body); transition: transform .16s ease, box-shadow .16s ease, filter .16s ease; }
 .button-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 9px 24px #824fc855; filter: brightness(1.08); }
 .button-primary:disabled { opacity: .48; cursor: not-allowed; }
 .geo-storage-note { margin: 7px 0 12px; color: #968fa3; font-size: 10px; }
@@ -257,6 +260,7 @@ tbody tr:focus-visible { outline-color: #b58bfa; }
 .geo-zone-actions button { border: 0; border-radius: 5px; padding: 5px 7px; color: #b6aec5; background: transparent; cursor: pointer; font-size: 9px; }
 .geo-zone-actions button:hover { color: #eadcff; background: #30263d; }
 .geo-zone-actions button.danger-action:hover { color: #ff9aa6; background: #39212a; }
+.geo-readonly-note { margin: 9px 0; padding: 9px 10px; border: 1px solid #42365b; border-radius: 7px; color: #c4b1e2; background: #211a2e; font-size: 10px; line-height: 1.5; }
 .geo-empty { display: grid; gap: 5px; padding: 21px 12px; color: #a59eb2; font-size: 10px; line-height: 1.5; }
 .geo-empty strong { color: #e2dce9; font-size: 11px; }
 .inline-error { margin: 9px 0; padding: 9px 10px; border: 1px solid #64333c; border-radius: 7px; color: #ffadb4; background: #351e25; font-size: 10px; line-height: 1.45; }
@@ -301,7 +305,7 @@ tbody tr:focus-visible { outline-color: #b58bfa; }
 .geo-zone { cursor: pointer; outline: none; }
 .geo-zone ellipse { stroke-width: 1.8; fill-opacity: .12; transition: fill-opacity .2s ease, stroke-width .2s ease; }
 .geo-zone:hover ellipse, .geo-zone:focus ellipse, .geo-zone-selected ellipse { fill-opacity: .22; stroke-width: 2.7; filter: drop-shadow(0 0 7px currentColor); }
-.geo-zone text { fill: #d2c9df; font: 10px Inter, sans-serif; paint-order: stroke; stroke: #111019; stroke-width: 3px; stroke-linejoin: round; }
+.geo-zone text { fill: #d2c9df; font: 10px var(--font-body); paint-order: stroke; stroke: #111019; stroke-width: 3px; stroke-linejoin: round; }
 .geo-zone-restricted { color: #ff7187; }
 .geo-zone-restricted ellipse { fill: #ff7187; stroke: #ff7187; }
 .geo-zone-safe { color: #58d49a; }
@@ -332,6 +336,278 @@ tbody tr:focus-visible { outline-color: #b58bfa; }
 .vehicle-legend { width: 8px; height: 8px; border: 2px solid #b994f3; border-radius: 50%; background: #241a32; }
 .geo-map-legend .zone-legend { width: 8px; height: 8px; flex-basis: 8px; box-shadow: none; }
 .content-footer { border-color: #2b2638; }
+
+/* Midnight to Daylight: the light palette is tuned independently for long operations sessions. */
+html[data-theme="daylight"] {
+  color-scheme: light;
+  color: #202333;
+  background: #f4f5f8;
+  --ink: #202333;
+  --muted: #5d6678;
+  --subtle: #7c8494;
+  --line: #e2e4ec;
+  --line-strong: #cfd3df;
+  --surface: #ffffff;
+  --surface-soft: #f7f8fb;
+  --surface-tint: #f0eef8;
+  --brand: #7651c8;
+  --brand-dark: #6040a8;
+  --brand-wash: #eee9f8;
+  --green: #167b62;
+  --green-wash: #e6f3ee;
+  --amber: #a96617;
+  --amber-wash: #fbf1df;
+  --red: #b34458;
+  --red-wash: #fae9ed;
+  --blue: #356da9;
+  --blue-wash: #eaf2fb;
+  --shadow: 0 12px 32px rgba(31, 37, 58, .07);
+  --map-grid: #e3e4ed;
+}
+html[data-theme="daylight"], html[data-theme="daylight"] body { color: #202333; background: #f4f5f8; }
+html[data-theme="daylight"] body { background: radial-gradient(ellipse at 54% -28%, rgba(132, 105, 190, .08), transparent 46%), #f4f5f8; }
+html[data-theme="daylight"] .app-shell { background: transparent; }
+html[data-theme="daylight"] .sidebar { background: rgba(255, 255, 255, .97); border-color: #e5e6ec; box-shadow: 10px 0 32px rgba(29, 33, 51, .035); }
+html[data-theme="daylight"] .brand, html[data-theme="daylight"] .brand-name, html[data-theme="daylight"] .workspace-switcher strong, html[data-theme="daylight"] .sidebar-team strong { color: #25283a; }
+html[data-theme="daylight"] .brand-mark { background: linear-gradient(145deg, #f0eaff, #e6def8); box-shadow: inset 0 0 0 1px #ded2f5; }
+html[data-theme="daylight"] .brand-mark i { background: #8562ce; }
+html[data-theme="daylight"] .brand-mark i:nth-child(2) { background: #6747ae; }
+html[data-theme="daylight"] .brand-mark i:nth-child(3) { background: #a185df; }
+html[data-theme="daylight"] .brand-name > span { color: #7651c8; }
+html[data-theme="daylight"] .brand-name small, html[data-theme="daylight"] .workspace-switcher small, html[data-theme="daylight"] .sidebar-team small { color: #7b8290; }
+html[data-theme="daylight"] .workspace-switcher { border-color: #e4e5ec; background: #fafaff; }
+html[data-theme="daylight"] .workspace-avatar, html[data-theme="daylight"] .team-avatar { color: #6147a0; background: #eee9f7; }
+html[data-theme="daylight"] .nav-label, html[data-theme="daylight"] .eyebrow { color: #777184; }
+html[data-theme="daylight"] .nav-item { color: #596173; }
+html[data-theme="daylight"] .nav-item:hover { color: #29283a; background: #f3f2f8; }
+html[data-theme="daylight"] .nav-item svg { color: #7f8290; }
+html[data-theme="daylight"] .nav-item.nav-active { color: #51378b; background: linear-gradient(90deg, #eee8f8, #f6f3fb); box-shadow: inset 2px 0 #7651c8; }
+html[data-theme="daylight"] .nav-item.nav-active svg { color: #6848ac; }
+html[data-theme="daylight"] .nav-item b { color: #963e4e; background: #f9e7eb; }
+html[data-theme="daylight"] .sidebar-simulation { border-color: #eadcc2; background: #fcf7ec; }
+html[data-theme="daylight"] .sidebar-simulation strong { color: #8f641d; }
+html[data-theme="daylight"] .sidebar-simulation.sidebar-live { border-color: #cde5d9; background: #f0f8f4; }
+html[data-theme="daylight"] .sidebar-simulation.sidebar-live strong { color: #26734f; }
+html[data-theme="daylight"] .sidebar-team { border-color: #e7e7ed; }
+html[data-theme="daylight"] .topbar { background: rgba(255, 255, 255, .9); border-color: #e4e5ec; }
+html[data-theme="daylight"] .breadcrumb { color: #7d8391; }
+html[data-theme="daylight"] .breadcrumb strong, html[data-theme="daylight"] .topbar-right, html[data-theme="daylight"] .workspace-status { color: #42495a; }
+html[data-theme="daylight"] .topbar-divider { background: #dfe1e8; }
+html[data-theme="daylight"] .clock-display { color: #5a6070; }
+html[data-theme="daylight"] .content-heading h1 { color: #222437; }
+html[data-theme="daylight"] .content-heading p { color: #5c6475; }
+html[data-theme="daylight"] .search-box { background: #fff; border-color: #dfe1e9; box-shadow: 0 2px 10px rgba(43, 42, 65, .035); }
+html[data-theme="daylight"] .search-box:focus-within { border-color: #9271d4; box-shadow: 0 0 0 3px rgba(118, 81, 200, .12); }
+html[data-theme="daylight"] .search-box input { color: #25283a; }
+html[data-theme="daylight"] .search-box input::placeholder { color: #858b99; }
+html[data-theme="daylight"] .search-box kbd { color: #666d7a; background: #f4f4f8; border-color: #e0e1e8; }
+html[data-theme="daylight"] .panel { color: #25283a; background: #fff; border-color: #e2e4eb; box-shadow: 0 10px 28px rgba(32, 35, 54, .055); }
+html[data-theme="daylight"] .panel h2, html[data-theme="daylight"] .analytics-panel h2, html[data-theme="daylight"] .settings-card h2 { color: #292b3e; }
+html[data-theme="daylight"] .panel-note, html[data-theme="daylight"] .subtle-copy, html[data-theme="daylight"] .subtle-inline { color: #697183; }
+html[data-theme="daylight"] .metric-card { background: #fff; border-color: #e2e4ec; box-shadow: 0 8px 22px rgba(35, 35, 56, .055); }
+html[data-theme="daylight"] .metric-card:hover { border-color: #c9b9e7; }
+html[data-theme="daylight"] .metric-label { color: #606879; }
+html[data-theme="daylight"] .metric-row strong { color: #272a3c; }
+html[data-theme="daylight"] .metric-detail { color: #767d8b; }
+html[data-theme="daylight"] .metric-card:before { background: #7c718e; }
+html[data-theme="daylight"] .metric-amber:before { background: #cb882e; }
+html[data-theme="daylight"] .metric-red:before { background: #c64c61; }
+html[data-theme="daylight"] .metric-green:before { background: #318c70; }
+html[data-theme="daylight"] .map-panel, html[data-theme="daylight"] .events-panel, html[data-theme="daylight"] .detail-panel, html[data-theme="daylight"] .analytics-panel, html[data-theme="daylight"] .settings-card, html[data-theme="daylight"] .fleet-table-panel { border-color: #e2e4eb; }
+html[data-theme="daylight"] .map-heading, html[data-theme="daylight"] .events-heading, html[data-theme="daylight"] .panel-heading { border-color: #e5e6ec; }
+html[data-theme="daylight"] .map-heading h2, html[data-theme="daylight"] .events-heading h2 { color: #292b3e; }
+html[data-theme="daylight"] .map-canvas { background: #f5f6fa; border-color: #e4e5eb; }
+html[data-theme="daylight"] .map-background, html[data-theme="daylight"] .geo-map-base { fill: #f4f5f9; }
+html[data-theme="daylight"] .map-label { fill: #60697a; }
+html[data-theme="daylight"] .map-mode, html[data-theme="daylight"] .map-footer, html[data-theme="daylight"] .map-legend > span, html[data-theme="daylight"] .map-note { color: #626b7b; }
+html[data-theme="daylight"] .map-controls { background: #fff; border-color: #d9dce5; box-shadow: 0 5px 14px rgba(30, 34, 52, .1); }
+html[data-theme="daylight"] .map-controls button { color: #4d5465; background: #fff; border-color: #e3e4ea; }
+html[data-theme="daylight"] .map-controls button:hover { color: #5b3d9d; background: #f2eef9; }
+html[data-theme="daylight"] .map-scale, html[data-theme="daylight"] .map-selection { color: #555d6c; background: rgba(255, 255, 255, .94); border-color: #dfe1e8; box-shadow: 0 4px 12px rgba(31, 35, 53, .08); }
+html[data-theme="daylight"] .map-selection strong { color: #292d40; }
+html[data-theme="daylight"] .map-selection div span { color: #687181; }
+html[data-theme="daylight"] .map-footer { border-color: #e4e5eb; }
+html[data-theme="daylight"] .map-zone-restricted { color: #c84960; }
+html[data-theme="daylight"] .map-zone-restricted ellipse { fill: #df5c70; stroke: #c84960; }
+html[data-theme="daylight"] .map-zone-safe { color: #198768; }
+html[data-theme="daylight"] .map-zone-safe ellipse { fill: #3baf8b; stroke: #198768; }
+html[data-theme="daylight"] .map-zone-operational { color: #7953be; }
+html[data-theme="daylight"] .map-zone-operational ellipse { fill: #9471d0; stroke: #7953be; }
+html[data-theme="daylight"] .map-zone-destination { color: #3a78b1; }
+html[data-theme="daylight"] .map-zone-destination ellipse { fill: #6ba1d4; stroke: #3a78b1; }
+html[data-theme="daylight"] .events-heading, html[data-theme="daylight"] .event-filters { border-color: #e5e6ec; }
+html[data-theme="daylight"] .count-pill { color: #6345a3; background: #eee9f7; }
+html[data-theme="daylight"] .event-filters button { color: #697183; }
+html[data-theme="daylight"] .event-filters button:hover { color: #34374a; background: #f4f4f8; }
+html[data-theme="daylight"] .event-filters button.filter-active { color: #563c91; border-color: #ded5ef; background: #f0ebf8; }
+html[data-theme="daylight"] .event-item { border-color: #eaebf0; }
+html[data-theme="daylight"] .event-item:hover:not(:disabled) { background: #f8f8fb; }
+html[data-theme="daylight"] .event-topline strong, html[data-theme="daylight"] .event-category { color: #32364a; }
+html[data-theme="daylight"] .event-topline time, html[data-theme="daylight"] .event-explanation, html[data-theme="daylight"] .event-footnote { color: #707889; }
+html[data-theme="daylight"] .severity-tag.warning { color: #895313; background: #fbf0dc; }
+html[data-theme="daylight"] .severity-tag.critical { color: #9b384c; background: #fae8eb; }
+html[data-theme="daylight"] .event-value { color: #6c7483; }
+html[data-theme="daylight"] .empty-state, html[data-theme="daylight"] .analytics-empty { color: #697183; }
+html[data-theme="daylight"] .analytics-empty strong { color: #3a3e52; }
+html[data-theme="daylight"] .detail-title-row h2 { color: #292d40; }
+html[data-theme="daylight"] .detail-model, html[data-theme="daylight"] .detail-status, html[data-theme="daylight"] .detail-status time { color: #677081; }
+html[data-theme="daylight"] .risk-score { background: #f7f7fa; border-color: #e2e4eb; }
+html[data-theme="daylight"] .risk-score strong { color: #434a5b; }
+html[data-theme="daylight"] .score-warning strong { color: #a46818; }
+html[data-theme="daylight"] .score-critical strong { color: #b34458; }
+html[data-theme="daylight"] .score-normal strong { color: #197b60; }
+html[data-theme="daylight"] .score-unassessed strong { color: #747b89; }
+html[data-theme="daylight"] .detail-status, html[data-theme="daylight"] .telemetry-grid, html[data-theme="daylight"] .telemetry-grid > div { border-color: #e6e7ed; }
+html[data-theme="daylight"] .telemetry-grid span, html[data-theme="daylight"] .detail-reasons > span, html[data-theme="daylight"] .history-heading > span { color: #737b8a; }
+html[data-theme="daylight"] .telemetry-grid strong { color: #373c50; }
+html[data-theme="daylight"] .telemetry-grid small, html[data-theme="daylight"] .history-heading small { color: #777e8d; }
+html[data-theme="daylight"] .detail-reasons p { color: #515a6c; }
+html[data-theme="daylight"] .detail-reasons p.calm-reason { color: #707989; }
+html[data-theme="daylight"] .vehicle-history svg polyline { stroke: #7651c8; }
+html[data-theme="daylight"] .freshness-pill.fresh { color: #216f56; background: #e6f3ec; }
+html[data-theme="daylight"] .freshness-pill.stale { color: #8b5a16; background: #fbf1df; }
+html[data-theme="daylight"] .table-status.unassessed { color: #717887; }
+html[data-theme="daylight"] .table-status.normal { color: #21785d; }
+html[data-theme="daylight"] .table-status.warning { color: #94621b; }
+html[data-theme="daylight"] .table-status.critical { color: #a64053; }
+html[data-theme="daylight"] .table-status .normal-dot, html[data-theme="daylight"] .legend-dot.normal-dot { background: #318b6b; }
+html[data-theme="daylight"] .table-status .warning-dot, html[data-theme="daylight"] .legend-dot.warning-dot { background: #c48930; }
+html[data-theme="daylight"] .table-status .critical-dot, html[data-theme="daylight"] .legend-dot.critical-dot { background: #c14b60; }
+html[data-theme="daylight"] .table-status .unassessed-dot, html[data-theme="daylight"] .legend-dot.unassessed-dot { background: #838997; }
+html[data-theme="daylight"] .stream-chip, html[data-theme="daylight"] .stream-badge { color: #216d50; background: #eaf5ee; border-color: #cfe4d6; }
+html[data-theme="daylight"] .simulated-chip { color: #855817; background: #fbf3e3; border-color: #eadcc1; }
+html[data-theme="daylight"] .snapshot-chip { color: #426788; background: #edf3f8; border-color: #d4e1ec; }
+html[data-theme="daylight"] .demo-chip { color: #61459b; background: #f0eafa; border-color: #ded2f0; }
+html[data-theme="daylight"] th { color: #667083; border-color: #e2e4eb; background: #f7f8fa; }
+html[data-theme="daylight"] td { color: #515a6d; border-color: #ebecf1; }
+html[data-theme="daylight"] td strong { color: #30364a; }
+html[data-theme="daylight"] thead { background: #f7f8fa; }
+html[data-theme="daylight"] tbody tr:hover { background: #f7f7fb; }
+html[data-theme="daylight"] tbody tr.row-selected { background: #f0ebf8; box-shadow: inset 3px 0 #7651c8; }
+html[data-theme="daylight"] tbody tr:focus-visible { outline-color: #8661c8; }
+html[data-theme="daylight"] .sort-button:hover, html[data-theme="daylight"] .sort-button[aria-pressed=true], html[data-theme="daylight"] .sort-button span { color: #6847ad; }
+html[data-theme="daylight"] .table-footnote, html[data-theme="daylight"] .table-model, html[data-theme="daylight"] .table-coordinates, html[data-theme="daylight"] .table-score-max { color: #737b89; }
+html[data-theme="daylight"] .analytics-facts > div { color: #626b7d; border-color: #e8e9ee; }
+html[data-theme="daylight"] .analytics-facts strong, html[data-theme="daylight"] .distribution-row > strong { color: #32374b; }
+html[data-theme="daylight"] .analytics-facts small, html[data-theme="daylight"] .rpm-label { color: #777f8e; }
+html[data-theme="daylight"] .distribution-track { background: #ececf2; }
+html[data-theme="daylight"] .distribution-track i.unassessed { background: #9298a4; }
+html[data-theme="daylight"] .distribution-track i.normal { background: #398d6d; }
+html[data-theme="daylight"] .distribution-track i.warning { background: #c78a30; }
+html[data-theme="daylight"] .distribution-track i.critical { background: #c45065; }
+html[data-theme="daylight"] .distribution-track i.rpm-bar, html[data-theme="daylight"] .activity-bars .activity-bar-wrap i { background: #8060c7; }
+html[data-theme="daylight"] .activity-bars { border-color: #d8dae3; background: repeating-linear-gradient(to bottom, transparent 0, transparent 50px, #eaebf0 51px, #eaebf0 52px); }
+html[data-theme="daylight"] .activity-bars .activity-bar-wrap:hover i { background: #6244a7; }
+html[data-theme="daylight"] .activity-x-axis, html[data-theme="daylight"] .activity-y-axis { color: #767e8d; }
+html[data-theme="daylight"] .settings-card p { color: #5e687a; }
+html[data-theme="daylight"] .settings-card p strong { color: #30364a; }
+html[data-theme="daylight"] .settings-state { color: #246d51; background: #edf6f0; border-color: #d8eadf; }
+html[data-theme="daylight"] .config-list > div { border-color: #e6e7ed; }
+html[data-theme="daylight"] .config-list dt { color: #737b89; }
+html[data-theme="daylight"] .config-list dd { color: #353b4f; }
+html[data-theme="daylight"] .health-row { color: #42495a; }
+html[data-theme="daylight"] .status-square { background: #318b6b; }
+html[data-theme="daylight"] .status-square.status-simulated { background: #c48930; }
+html[data-theme="daylight"] .connection-banner { color: #825916; background: #fbf4e7; border-color: #ebddc2; }
+html[data-theme="daylight"] .connection-banner strong { color: #634719; }
+html[data-theme="daylight"] .connection-banner button { color: #6244a7; }
+html[data-theme="daylight"] .demo-banner { color: #655481; background: #f2edf9; border-color: #ded4ed; }
+html[data-theme="daylight"] .demo-banner strong { color: #533886; }
+html[data-theme="daylight"] .demo-entry-button, html[data-theme="daylight"] .button-secondary, html[data-theme="daylight"] .button-quiet, html[data-theme="daylight"] .filter-control select, html[data-theme="daylight"] .demo-toolbar select { color: #444b5d; background: #fff; border-color: #d9dce5; }
+html[data-theme="daylight"] .demo-entry-button { color: #5f409f; border-color: #d6c9eb; background: #f4effa; }
+html[data-theme="daylight"] .demo-entry-button:hover, html[data-theme="daylight"] .button-secondary:hover { color: #4e3583; background: #eee8f8; border-color: #c8b7e5; }
+html[data-theme="daylight"] .button-quiet { color: #677083; }
+html[data-theme="daylight"] .button-quiet:hover { color: #44356c; background: #f1eef6; }
+html[data-theme="daylight"] .demo-toolbar { background: #fff; border-color: #e0e1e9; box-shadow: 0 12px 30px rgba(30, 33, 51, .15); }
+html[data-theme="daylight"] .demo-toolbar p, html[data-theme="daylight"] .demo-toolbar label > span { color: #71798a; }
+html[data-theme="daylight"] select option { color: #292d40; background: #fff; }
+html[data-theme="daylight"] .content-footer { color: #747c8b; border-color: #e1e3ea; }
+html[data-theme="daylight"] .content-footer > span:last-child { color: #687182; }
+html[data-theme="daylight"] .geo-monitor-state { border-color: #eadcc2; color: #71521b; background: linear-gradient(110deg, #fcf7ec, #fffdfa); }
+html[data-theme="daylight"] .geo-monitor-state strong { color: #765319; }
+html[data-theme="daylight"] .geo-monitor-state small { color: #7e7159; }
+html[data-theme="daylight"] .geo-monitor-live { border-color: #cce4d7; background: linear-gradient(110deg, #eef7f1, #fbfdfb); }
+html[data-theme="daylight"] .geo-monitor-live strong { color: #236b4c; }
+html[data-theme="daylight"] .geo-monitor-live small { color: #5d7768; }
+html[data-theme="daylight"] .geo-monitor-demo { border-color: #ddd1ef; background: linear-gradient(110deg, #f1ecf8, #fbf9fe); }
+html[data-theme="daylight"] .geo-monitor-demo strong { color: #62459d; }
+html[data-theme="daylight"] .geo-monitor-demo small { color: #75698b; }
+html[data-theme="daylight"] .geo-zones-panel, html[data-theme="daylight"] .geo-editor-panel, html[data-theme="daylight"] .geo-events-panel { background: #fff; }
+html[data-theme="daylight"] .button-primary { color: #fff; background: linear-gradient(135deg, #8060ca, #6445a8); border-color: #7153b5; box-shadow: 0 5px 16px rgba(91, 62, 151, .18); }
+html[data-theme="daylight"] .button-primary:hover:not(:disabled) { box-shadow: 0 8px 20px rgba(91, 62, 151, .25); }
+html[data-theme="daylight"] .geo-storage-note { color: #71798a; }
+html[data-theme="daylight"] .geo-zone-row { border-color: #e4e5ec; background: #fbfbfd; }
+html[data-theme="daylight"] .geo-zone-row-selected { border-color: #b9a5dc; background: #f5f1fa; box-shadow: 0 0 0 2px rgba(118, 81, 200, .07); }
+html[data-theme="daylight"] .geo-zone-summary strong { color: #303448; }
+html[data-theme="daylight"] .geo-zone-summary small { color: #697183; }
+html[data-theme="daylight"] .zone-state-dot { background: #a3a6ae; }
+html[data-theme="daylight"] .zone-state-dot.enabled { background: #388d6d; box-shadow: 0 0 7px #388d6d55; }
+html[data-theme="daylight"] .geo-zone-actions button { color: #5c6475; }
+html[data-theme="daylight"] .geo-zone-actions button:hover { color: #49357a; background: #f0edf6; }
+html[data-theme="daylight"] .geo-zone-actions button.danger-action:hover { color: #a43c50; background: #f9e9ed; }
+html[data-theme="daylight"] .geo-empty { color: #687183; }
+html[data-theme="daylight"] .geo-empty strong { color: #34394d; }
+html[data-theme="daylight"] .inline-error { color: #9f3f50; background: #fbedef; border-color: #efcfd5; }
+html[data-theme="daylight"] .geo-readonly-note { color: #5e4d7d; background: #f2eef8; border-color: #dfd5ee; }
+html[data-theme="daylight"] .geo-field, html[data-theme="daylight"] .geo-enabled-control { color: #596274; }
+html[data-theme="daylight"] .geo-field input, html[data-theme="daylight"] .geo-field select, html[data-theme="daylight"] .geo-filter-row input, html[data-theme="daylight"] .geo-filter-row select { color: #2c3145; background: #fff; border-color: #d8dbe4; }
+html[data-theme="daylight"] .geo-field input::placeholder, html[data-theme="daylight"] .geo-filter-row input::placeholder { color: #89909c; }
+html[data-theme="daylight"] .geo-enabled-control input { accent-color: #7651c8; }
+html[data-theme="daylight"] .geo-feedback { color: #276e52; }
+html[data-theme="daylight"] .geo-demo-note { color: #66577e; background: #f8f5fc; border-color: #e2d8ef; }
+html[data-theme="daylight"] .geo-demo-note strong { color: #533d7b; }
+html[data-theme="daylight"] .geo-filter-row { border-color: #e4e5ec; }
+html[data-theme="daylight"] .geo-filter-row label { color: #697183; }
+html[data-theme="daylight"] .geo-event-row { border-color: #e8e9ee; }
+html[data-theme="daylight"] .geo-event-row:hover { background: #f8f7fb; }
+html[data-theme="daylight"] .transition-icon { color: #9b671a; background: #fbf2e3; border-color: #efdfc2; }
+html[data-theme="daylight"] .transition-icon.exit { color: #426c98; background: #eff4fa; border-color: #dbe5f0; }
+html[data-theme="daylight"] .geo-event-main strong { color: #30364a; }
+html[data-theme="daylight"] .geo-event-main > span { color: #596274; }
+html[data-theme="daylight"] .geo-event-main > span b { color: #976216; }
+html[data-theme="daylight"] .geo-event-main > span b.exit { color: #436f9d; }
+html[data-theme="daylight"] .geo-event-main small, html[data-theme="daylight"] .geo-event-meta time { color: #777f8e; }
+html[data-theme="daylight"] .geo-event-meta { color: #697183; }
+html[data-theme="daylight"] .geo-map-canvas { background: #f4f5f9; }
+html[data-theme="daylight"] .geo-map-svg pattern path { stroke: #e0e2ea; }
+html[data-theme="daylight"] .geo-zone text { fill: #34364a; stroke: #f4f5f9; }
+html[data-theme="daylight"] .geo-zone-restricted { color: #bc4258; }
+html[data-theme="daylight"] .geo-zone-restricted ellipse { fill: #df5c70; stroke: #bc4258; }
+html[data-theme="daylight"] .geo-zone-safe { color: #197958; }
+html[data-theme="daylight"] .geo-zone-safe ellipse { fill: #46ab87; stroke: #197958; }
+html[data-theme="daylight"] .geo-zone-operational { color: #7651b6; }
+html[data-theme="daylight"] .geo-zone-operational ellipse { fill: #9875d0; stroke: #7651b6; }
+html[data-theme="daylight"] .geo-zone-destination { color: #3976ad; }
+html[data-theme="daylight"] .geo-zone-destination ellipse { fill: #75a8d5; stroke: #3976ad; }
+html[data-theme="daylight"] .geo-zone-center { stroke: #fff; }
+html[data-theme="daylight"] .geo-marker-ring { fill: #fff; filter: drop-shadow(0 2px 4px #3b3c4a44); }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-normal .geo-marker-ring { stroke: #318b6b; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-normal .geo-marker-core { fill: #318b6b; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-warning .geo-marker-ring { stroke: #c48930; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-warning .geo-marker-core { fill: #c48930; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-critical .geo-marker-ring { stroke: #c14b60; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-critical .geo-marker-core { fill: #c14b60; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-unassessed .geo-marker-ring { stroke: #858b98; }
+html[data-theme="daylight"] .geo-vehicle-marker.marker-unassessed .geo-marker-core { fill: #858b98; }
+html[data-theme="daylight"] .geo-map-caption, html[data-theme="daylight"] .geo-map-empty { color: #50586a; background: rgba(255, 255, 255, .94); border-color: #dfe1e8; }
+html[data-theme="daylight"] .geo-map-empty strong { color: #30364a; }
+html[data-theme="daylight"] .geo-map-legend { color: #626b7c; border-color: #e1e3ea; }
+html[data-theme="daylight"] .vehicle-legend { border-color: #7957bd; background: #eee8f7; }
+html[data-theme="daylight"] .content-footer { border-color: #e0e2e9; }
+
+html[data-theme] .app-shell, html[data-theme] .sidebar, html[data-theme] .topbar, html[data-theme] .panel, html[data-theme] .metric-card, html[data-theme] .geo-zone-row, html[data-theme] .geo-monitor-state, html[data-theme] .map-canvas, html[data-theme] .geo-map-canvas { transition: color .2s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease; }
+.theme-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 6px 9px; border: 1px solid #3a3447; border-radius: 7px; color: #d9d2e5; background: #1b1824; cursor: pointer; font: 550 10px var(--font-body); transition: color .16s, background .16s, border-color .16s, transform .16s; }
+.theme-toggle:hover { transform: translateY(-1px); border-color: #725394; color: #f3eaff; background: #282033; }
+.theme-toggle svg { width: 14px; height: 14px; color: #c4a0ff; }
+html[data-theme="daylight"] .theme-toggle { color: #514568; background: #fff; border-color: #ded9e9; }
+html[data-theme="daylight"] .theme-toggle:hover { color: #4e3683; background: #f4effa; border-color: #cfc1e5; }
+html[data-theme="daylight"] .theme-toggle svg { color: #7050b0; }
+.theme-toggle:focus-visible { outline: 3px solid #ad85ef; outline-offset: 2px; }
+
+[data-reveal="true"] { opacity: 0; transform: translateY(10px); transition: opacity .46s ease, transform .46s cubic-bezier(.2,.7,.2,1); }
+[data-reveal="true"][data-revealed="true"] { opacity: 1; transform: translateY(0); }
+[data-reveal="true"].metric-card { transition-delay: 45ms; }
+html[data-theme="daylight"] [data-reveal="true"] { transition-property: opacity, transform; }
 
 .content-heading, .metric-card, .map-panel, .events-panel, .geofence-workspace > * { animation: rise-in .42s ease both; }
 .metric-card:nth-child(2) { animation-delay: 35ms; }
@@ -381,4 +657,176 @@ tbody tr:focus-visible { outline-color: #b58bfa; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+/* Command center signal rail and boundary activity */
+.command-signal-bar { display: grid; grid-template-columns: minmax(190px, 1.4fr) repeat(4, minmax(100px, .72fr)); align-items: center; gap: 0; margin: 0 0 16px; padding: 13px 17px; border: 1px solid #302b3b; border-radius: 12px; background: linear-gradient(105deg, #191621, #15131d 65%, #191621); box-shadow: 0 10px 30px #0002; }
+.command-signal-source { display: grid; grid-template-columns: 9px 1fr; align-items: center; column-gap: 9px; padding-right: 18px; }
+.command-signal-source .simulation-dot { grid-row: span 2; }
+.command-signal-source > span:nth-child(2) { color: #d9c5fa; font: 700 9px var(--mono); letter-spacing: .035em; }
+.command-signal-source small { margin-top: 4px; color: #858094; font-size: 9px; }
+.command-signal-item { display: grid; gap: 3px; min-height: 34px; padding: 0 16px; border-left: 1px solid #302b3b; }
+.command-signal-item strong { color: #eae5f1; font: 600 18px var(--font-display); font-variant-numeric: tabular-nums; }
+.command-signal-item span { color: #90899d; font-size: 9px; }
+.command-signal-item .signal-good { color: #65d49d; }
+.command-signal-item .signal-warning { color: #e6b864; }
+.command-signal-item .signal-muted { color: #aaa3b8; }
+.overview-insight-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, .8fr); align-items: start; gap: 15px; margin-top: 15px; }
+.overview-insight-grid > .activity-panel { margin: 0; }
+.geofence-activity-panel { min-width: 0; padding: 16px; }
+.geofence-activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.geofence-activity-heading h2 { margin: 5px 0 0; color: #eee9f6; font: 550 16px var(--font-display); letter-spacing: -.025em; }
+.geofence-activity-summary { display: flex; align-items: baseline; gap: 7px; margin: 16px 0 11px; color: #91899f; font-size: 9px; }
+.geofence-activity-summary strong { color: #e7e0ef; font: 600 15px var(--font-display); }
+.geofence-activity-summary i { width: 1px; height: 14px; margin: 0 7px; background: #373142; }
+.geofence-activity-list { display: grid; }
+.geofence-activity-row { display: flex; width: 100%; align-items: center; gap: 9px; padding: 9px 0; border: 0; border-top: 1px solid #2a2635; color: inherit; background: transparent; text-align: left; cursor: pointer; }
+.geofence-activity-row:hover { background: #201c2a; }
+.geofence-activity-row > span:nth-child(2) { display: grid; flex: 1; gap: 4px; min-width: 0; }
+.geofence-activity-row strong { overflow: hidden; color: #e6e0ed; font-size: 10px; text-overflow: ellipsis; }
+.geofence-activity-row small, .geofence-activity-row time { color: #9891a6; font-size: 9px; }
+.geofence-activity-empty { display: grid; min-height: 93px; place-items: center; padding: 15px; border-top: 1px solid #2a2635; color: #938ca0; font-size: 10px; line-height: 1.5; text-align: center; }
+.geofence-open-link { display: flex; width: 100%; justify-content: space-between; margin-top: 8px; padding: 10px 0 0; border: 0; border-top: 1px solid #302b3b; color: #c3a0f2; background: transparent; cursor: pointer; font: 550 10px var(--font-body); }
+.geo-readonly-note { margin: 10px 0; padding: 10px 11px; border: 1px solid #493b5b; border-radius: 7px; color: #d3c0ee; background: #241d30; font-size: 10px; line-height: 1.5; }
+html[data-theme="daylight"] .command-signal-bar { border-color: #e2e3ea; background: linear-gradient(105deg, #fff, #fafafd 65%, #fff); box-shadow: 0 8px 22px rgba(39, 43, 60, .05); }
+html[data-theme="daylight"] .command-signal-source > span:nth-child(2) { color: #674a9e; }
+html[data-theme="daylight"] .command-signal-source small, html[data-theme="daylight"] .command-signal-item span { color: #747c8b; }
+html[data-theme="daylight"] .command-signal-item { border-color: #e7e7ed; }
+html[data-theme="daylight"] .command-signal-item strong { color: #34394b; }
+html[data-theme="daylight"] .command-signal-item .signal-good { color: #318365; }
+html[data-theme="daylight"] .command-signal-item .signal-warning { color: #a36d1d; }
+html[data-theme="daylight"] .command-signal-item .signal-muted { color: #727988; }
+html[data-theme="daylight"] .geofence-activity-panel { background: linear-gradient(145deg, #fff, #fbfbfd); border-color: #e2e3ea; }
+html[data-theme="daylight"] .geofence-activity-heading h2, html[data-theme="daylight"] .geofence-activity-summary strong, html[data-theme="daylight"] .geofence-activity-row strong { color: #34394b; }
+html[data-theme="daylight"] .geofence-activity-summary, html[data-theme="daylight"] .geofence-activity-row small, html[data-theme="daylight"] .geofence-activity-row time, html[data-theme="daylight"] .geofence-activity-empty { color: #71798a; }
+html[data-theme="daylight"] .geofence-activity-summary i, html[data-theme="daylight"] .geofence-activity-row, html[data-theme="daylight"] .geofence-activity-empty, html[data-theme="daylight"] .geofence-open-link { border-color: #e7e7ed; }
+html[data-theme="daylight"] .geofence-activity-row:hover { background: #f8f7fb; }
+html[data-theme="daylight"] .geofence-open-link { color: #6849a9; }
+html[data-theme="daylight"] .geo-readonly-note { color: #5e4d7d; background: #f2eef8; border-color: #dfd5ee; }
+@media (max-width: 880px) {
+  .command-signal-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 13px; }
+  .command-signal-source { grid-column: 1 / -1; padding: 0 0 10px; border-bottom: 1px solid #302b3b; }
+  html[data-theme="daylight"] .command-signal-source { border-color: #e7e7ed; }
+  .command-signal-item:first-of-type { border-left: 0; padding-left: 0; }
+  .overview-insight-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .command-signal-bar { padding: 12px; }
+  .command-signal-item { padding: 0 8px; }
+  .command-signal-item strong { font-size: 16px; }
+  .command-signal-item span { font-size: 8px; }
+  .theme-toggle { width: 34px; justify-content: center; padding: 6px; }
+  .theme-toggle span { display: none; }
+}
+
+/* Fleet coordinate plot */
+:root { --map-glow-a: rgba(144, 86, 255, .09); --map-glow-b: rgba(31, 109, 123, .035); }
+.map-panel { overflow: hidden; }
+.map-heading { min-height: 65px; padding: 14px 17px; }
+.map-heading h2 { font: 600 17px var(--font-display); letter-spacing: -.03em; }
+.map-heading .subtle-inline { font: 450 10px var(--font-body); letter-spacing: 0; }
+.map-mode { display: inline-flex; align-items: center; gap: 8px; padding: 6px 9px; border: 1px solid #373142; border-radius: 6px; color: #b2a9c2; background: #1b1824; font: 600 9px var(--mono); white-space: nowrap; }
+.map-mode-mark { width: 7px; height: 7px; border: 1.5px solid #ad82f0; border-radius: 50%; box-shadow: 0 0 0 3px #a978ff20; }
+.map-canvas { isolation: isolate; min-height: 285px; border-color: #292633; background: #111019; }
+.map-svg { overflow: visible; }
+.map-background { fill: #111019; }
+.map-coordinate-grid line { stroke: #393544; stroke-width: .8; stroke-dasharray: 2 6; opacity: .62; }
+.map-coordinate-grid g:first-child line, .map-coordinate-grid g:last-child line { stroke: #655779; stroke-dasharray: none; opacity: .6; }
+.map-coordinate-grid text { fill: #92899e; font: 8px var(--mono); }
+.vehicle-marker { cursor: pointer; outline: none; }
+.vehicle-marker .marker-hit-area { fill: transparent; pointer-events: all; }
+.vehicle-marker .marker-ring { stroke-width: 2.5; filter: drop-shadow(0 2px 4px #0008); transition: r .16s ease, stroke-width .16s ease, filter .16s ease; }
+.vehicle-marker .marker-core { stroke: #111019; stroke-width: 1.4; }
+.vehicle-marker:hover .marker-ring, .vehicle-marker:focus-visible .marker-ring { r: 12px; stroke-width: 3; filter: drop-shadow(0 0 6px currentColor); }
+.vehicle-marker:focus-visible .marker-hit-area { stroke: #d7c3ff; stroke-width: 1; stroke-dasharray: 2 3; }
+.marker-normal { color: #54d49a; }
+.marker-normal .marker-ring { stroke: #54d49a; }
+.marker-normal .marker-core { fill: #54d49a; }
+.marker-warning { color: #f0ba64; }
+.marker-warning .marker-ring { stroke: #f0ba64; }
+.marker-warning .marker-core { fill: #f0ba64; }
+.marker-critical { color: #ff7587; }
+.marker-critical .marker-ring { stroke: #ff7587; }
+.marker-critical .marker-core { fill: #ff7587; }
+.marker-unassessed { color: #a49caf; }
+.marker-unassessed .marker-ring { stroke: #a49caf; }
+.marker-unassessed .marker-core { fill: #a49caf; }
+.vehicle-marker.marker-selected .marker-halo { fill: rgba(169, 120, 255, .08); stroke: #c49aff; stroke-width: 1.5; stroke-dasharray: 3 3; filter: drop-shadow(0 0 4px #a978ff66); animation: none; }
+.map-zone ellipse { stroke-width: 1.6; stroke-dasharray: 5 3; fill-opacity: .1; vector-effect: non-scaling-stroke; }
+.map-zone circle { stroke: #111019; stroke-width: 1.5; }
+.map-zone-label { fill: currentColor; stroke: #111019; stroke-width: 3px; stroke-linejoin: round; paint-order: stroke fill; font: 600 9px var(--font-body); }
+.map-zone:focus-visible { outline: none; }
+.map-zone:focus-visible ellipse { stroke-width: 2.8; }
+.map-zone-selected ellipse { stroke-width: 2.5; fill-opacity: .16; }
+.map-marker-label path { fill: none; stroke: #a978ff; stroke-width: 1.4; stroke-dasharray: 3 3; opacity: .85; }
+.map-marker-label rect { fill: #1b1824; stroke: #705392; stroke-width: 1; filter: drop-shadow(0 5px 12px #0008); }
+.map-marker-label circle { fill: currentColor; stroke: #111019; stroke-width: 2; }
+.map-marker-label .map-label-vehicle { fill: #f4effa; font: 650 12px var(--mono); }
+.map-marker-label .map-label-status { fill: #b8adc8; font: 650 8px var(--mono); letter-spacing: .45px; }
+.map-marker-label.marker-label-normal { color: #54d49a; }
+.map-marker-label.marker-label-warning { color: #f0ba64; }
+.map-marker-label.marker-label-critical { color: #ff7587; }
+.map-marker-label.marker-label-unassessed { color: #a49caf; }
+.map-marker-label.marker-label-normal rect { stroke: #397d64; }
+.map-marker-label.marker-label-warning rect { stroke: #8e6a35; }
+.map-marker-label.marker-label-critical rect { stroke: #934653; }
+.map-controls { display: flex; gap: 5px; top: 12px; right: 12px; overflow: visible; padding: 4px; border: 1px solid #3a3447; border-radius: 9px; background: rgba(20, 18, 27, .92); box-shadow: 0 7px 20px #0006; backdrop-filter: blur(8px); }
+.map-controls button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid #373142; border-radius: 6px; color: #ded5eb; background: #211d2b; font: 500 19px var(--font-body); transition: background .14s, color .14s, border-color .14s, transform .14s; }
+.map-controls button:last-child { border: 1px solid #373142; font-size: 17px; }
+.map-controls button:hover:not(:disabled) { transform: translateY(-1px); border-color: #755797; color: #e8d8ff; background: #30263f; }
+.map-controls button:disabled { opacity: .42; cursor: default; }
+.map-scale { display: flex; align-items: center; gap: 7px; top: 12px; left: 50%; bottom: auto; transform: translateX(-50%); padding: 7px 9px; border-color: #3b3547; border-radius: 7px; color: #c4bbd0; background: rgba(25, 22, 33, .94); font: 600 8px var(--mono); box-shadow: 0 4px 14px #0004; white-space: nowrap; }
+.map-scale i { width: 1px; height: 12px; background: #4b4357; }
+.map-scale-mark { width: 7px; height: 7px; border: 1px solid #b992fa; border-radius: 50%; }
+.map-empty-state { position: absolute; top: 50%; left: 50%; display: grid; gap: 5px; width: min(260px, calc(100% - 36px)); padding: 16px; transform: translate(-50%, -50%); border: 1px solid #454052; border-radius: 9px; color: #aaa3b7; background: rgba(25, 22, 33, .95); box-shadow: 0 8px 24px #0005; text-align: center; font-size: 10px; line-height: 1.45; }
+.map-empty-state strong { color: #eee9f5; font-size: 11px; }
+.map-footer { align-items: flex-start; flex-wrap: wrap; padding: 11px 15px 12px; }
+.map-legend { align-items: center; gap: 11px 15px; }
+.map-legend > span { font-size: 9px; }
+.map-legend .legend-dot { width: 8px; height: 8px; flex-basis: 8px; box-shadow: 0 0 0 2px #ffffff0a; }
+.map-legend-zone { width: 10px; height: 7px; border: 1px dashed #a978ff; border-radius: 50%; background: #a978ff22; }
+.map-note { max-width: 310px; line-height: 1.45; }
+html[data-theme="daylight"] { --map-glow-a: rgba(120, 81, 200, .04); --map-glow-b: rgba(41, 132, 121, .025); }
+html[data-theme="daylight"] .map-mode { color: #626779; border-color: #e1e2e9; background: #f7f7fa; }
+html[data-theme="daylight"] .map-mode-mark { border-color: #7651c8; box-shadow: 0 0 0 3px #7651c817; }
+html[data-theme="daylight"] .map-canvas { background: #f5f6fa; border-color: #e2e4eb; }
+html[data-theme="daylight"] .map-background { fill: #f5f6fa; }
+html[data-theme="daylight"] .map-coordinate-grid line { stroke: #d2d5df; opacity: .72; }
+html[data-theme="daylight"] .map-coordinate-grid g:first-child line, html[data-theme="daylight"] .map-coordinate-grid g:last-child line { stroke: #9a8ab6; }
+html[data-theme="daylight"] .map-coordinate-grid text { fill: #6e7483; }
+html[data-theme="daylight"] .vehicle-marker .marker-ring { fill: #fff; filter: drop-shadow(0 2px 4px #26324833); }
+html[data-theme="daylight"] .vehicle-marker .marker-core { stroke: #fff; }
+html[data-theme="daylight"] .vehicle-marker:focus-visible .marker-hit-area { stroke: #7050b0; }
+html[data-theme="daylight"] .vehicle-marker.marker-selected .marker-halo { fill: #7651c812; stroke: #7651c8; filter: drop-shadow(0 0 4px #7651c844); }
+html[data-theme="daylight"] .map-zone circle { stroke: #fff; }
+html[data-theme="daylight"] .map-zone-label { stroke: #f5f6fa; }
+html[data-theme="daylight"] .map-marker-label path { stroke: #7651c8; }
+html[data-theme="daylight"] .map-marker-label rect { fill: #fff; stroke: #b9a9d6; filter: drop-shadow(0 5px 12px #2b2d3d22); }
+html[data-theme="daylight"] .map-marker-label .map-label-vehicle { fill: #292b3e; }
+html[data-theme="daylight"] .map-marker-label .map-label-status { fill: #60697b; }
+html[data-theme="daylight"] .map-marker-label.marker-label-normal rect { stroke: #83b7a2; }
+html[data-theme="daylight"] .map-marker-label.marker-label-warning rect { stroke: #d5b276; }
+html[data-theme="daylight"] .map-marker-label.marker-label-critical rect { stroke: #d39aa5; }
+html[data-theme="daylight"] .map-marker-label.marker-label-unassessed rect { stroke: #b4b6bf; }
+html[data-theme="daylight"] .map-controls { border-color: #dedfe7; background: rgba(255, 255, 255, .94); box-shadow: 0 7px 20px #28304420; }
+html[data-theme="daylight"] .map-controls button, html[data-theme="daylight"] .map-controls button:last-child { border-color: #e2e3ea; color: #50586a; background: #fff; }
+html[data-theme="daylight"] .map-controls button:hover:not(:disabled) { border-color: #c6b7e3; color: #543c8d; background: #f4f0fa; }
+html[data-theme="daylight"] .map-scale { color: #535b6d; border-color: #dfe1e8; background: rgba(255, 255, 255, .96); box-shadow: 0 4px 14px #28304418; }
+html[data-theme="daylight"] .map-scale i { background: #d8d9e1; }
+html[data-theme="daylight"] .map-scale-mark { border-color: #7651c8; }
+html[data-theme="daylight"] .map-empty-state { color: #656d7c; border-color: #dfe1e8; background: rgba(255, 255, 255, .96); box-shadow: 0 8px 24px #28304418; }
+html[data-theme="daylight"] .map-empty-state strong { color: #34394b; }
+html[data-theme="daylight"] .map-legend-zone { border-color: #7651c8; background: #7651c814; }
+@media (max-width: 620px) {
+  .map-heading { align-items: flex-start; flex-wrap: wrap; row-gap: 8px; }
+  .map-heading h2 { font-size: 15px; }
+  .map-heading .subtle-inline { display: block; margin-top: 3px; }
+  .map-mode { margin-left: auto; padding: 5px 6px; font-size: 7px; }
+  .map-canvas { min-height: 260px; }
+  .map-controls { top: 8px; right: 8px; gap: 4px; padding: 3px; }
+  .map-controls button { width: 29px; height: 29px; }
+  .map-scale { top: 8px; left: 50%; gap: 5px; padding: 6px 7px; font-size: 7px; }
+  .map-legend { gap: 8px 11px; }
+  .map-legend > span { font-size: 8px; }
+  .map-note { max-width: none; text-align: left; }
 }
